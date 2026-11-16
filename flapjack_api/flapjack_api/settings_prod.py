@@ -1,5 +1,4 @@
-"""Production settings.
-
+"""
 Use with DJANGO_SETTINGS_MODULE=flapjack_api.settings_prod.
 
 Every secret and host-specific value is read from the environment with no
@@ -70,10 +69,10 @@ CHANNEL_LAYERS = {
 
 # Behind a TLS-terminating reverse proxy, trust its forwarded scheme so Django
 # builds correct absolute URLs and does not redirect-loop.
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', '1') == '1'
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
+SECURE_PROXY_SSL_HEADER = None
+SECURE_SSL_REDIRECT = os.environ.get('DJANGO_SECURE_SSL_REDIRECT', '0') == '1'
+SESSION_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = False
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = 'DENY'

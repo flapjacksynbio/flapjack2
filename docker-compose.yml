@@ -4,8 +4,8 @@ services:
       context: ./flapjack_api
     command: >
       sh -c "until pg_isready -h db -p 5432 -U guillermo; do sleep 1; done &&
-             python manage.py migrate &&
-             gunicorn flapjack_api.asgi:application -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 --timeout 3600"
+         python manage.py migrate &&
+         gunicorn flapjack_api.asgi:application -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 --timeout 3600"
     depends_on:
       db:
         condition: service_healthy
